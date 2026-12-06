@@ -47,9 +47,16 @@ workflows:
           LATEST=$(app-store-connect get-latest-build-number "$APP_ID" 2>/dev/null || echo 0)
           cd "$APP_DIR/ios/App" && agvtool new-version -all $((LATEST + 1))
       - name: Build the IPA
-        script: xcode-project build-ipa --workspace "$APP_DIR/ios/App/App.xcworkspace" --scheme App
+        script: |
+          xcode-project build-ipa --workspace "$APP_DIR/ios/App/App.xcworkspace" --scheme App || {
+            echo "---- xcodebuild errors ----"
+            grep -hE "error:|Error|requires a provisioning|No profile|No signing" /tmp/xcodebuild_logs/*.log | sort -u | head -40
+            tail -40 /tmp/xcodebuild_logs/*.log
+            exit 1
+          }
     artifacts:
       - build/ios/ipa/*.ipa
+      - /tmp/xcodebuild_logs/*.log
     publishing:
       app_store_connect:
         auth: integration
@@ -94,9 +101,16 @@ workflows:
           LATEST=$(app-store-connect get-latest-build-number "$APP_ID" 2>/dev/null || echo 0)
           cd "$APP_DIR/ios/App" && agvtool new-version -all $((LATEST + 1))
       - name: Build the IPA
-        script: xcode-project build-ipa --workspace "$APP_DIR/ios/App/App.xcworkspace" --scheme App
+        script: |
+          xcode-project build-ipa --workspace "$APP_DIR/ios/App/App.xcworkspace" --scheme App || {
+            echo "---- xcodebuild errors ----"
+            grep -hE "error:|Error|requires a provisioning|No profile|No signing" /tmp/xcodebuild_logs/*.log | sort -u | head -40
+            tail -40 /tmp/xcodebuild_logs/*.log
+            exit 1
+          }
     artifacts:
       - build/ios/ipa/*.ipa
+      - /tmp/xcodebuild_logs/*.log
     publishing:
       app_store_connect:
         auth: integration
