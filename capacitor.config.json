@@ -4,7 +4,14 @@
   "webDir": "www",
   "server": {
     "url": "https://knut.com.au/?app=ios",
-    "allowNavigation": ["knut.com.au", "*.knut.com.au", "checkout.stripe.com", "*.stripe.com", "appleid.apple.com"],
+    "allowNavigation": [
+      "knut.com.au",
+      "*.knut.com.au",
+      "checkout.stripe.com",
+      "*.stripe.com",
+      "appleid.apple.com",
+      "knut.2-29-174-220.sslip.io"
+    ],
     "errorPath": "offline.html"
   },
   "ios": {
@@ -13,7 +20,17 @@
     "backgroundColor": "#07182A"
   },
   "plugins": {
-    "SplashScreen": { "launchShowDuration": 600, "backgroundColor": "#07182A", "showSpinner": false },
-    "PushNotifications": { "presentationOptions": ["badge", "sound", "alert"] }
+    "SplashScreen": {
+      "launchShowDuration": 600,
+      "backgroundColor": "#07182A",
+      "showSpinner": false
+    },
+    "PushNotifications": {
+      "presentationOptions": [
+        "badge",
+        "sound",
+        "alert"
+      ]
+    }
   }
 }
