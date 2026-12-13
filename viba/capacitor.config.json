@@ -4,7 +4,14 @@
   "webDir": "www",
   "server": {
     "url": "https://www.viba.guru/?app=ios",
-    "allowNavigation": ["viba.guru", "*.viba.guru", "checkout.stripe.com", "*.stripe.com", "appleid.apple.com"],
+    "allowNavigation": [
+      "viba.guru",
+      "*.viba.guru",
+      "checkout.stripe.com",
+      "*.stripe.com",
+      "appleid.apple.com",
+      "2-29-174-220.sslip.io"
+    ],
     "errorPath": "offline.html"
   },
   "ios": {
@@ -13,7 +20,17 @@
     "backgroundColor": "#050816"
   },
   "plugins": {
-    "SplashScreen": { "launchShowDuration": 600, "backgroundColor": "#050816", "showSpinner": false },
-    "PushNotifications": { "presentationOptions": ["badge", "sound", "alert"] }
+    "SplashScreen": {
+      "launchShowDuration": 600,
+      "backgroundColor": "#050816",
+      "showSpinner": false
+    },
+    "PushNotifications": {
+      "presentationOptions": [
+        "badge",
+        "sound",
+        "alert"
+      ]
+    }
   }
 }

@@ -1,3 +1,14 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>VIBA</title>
 <style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#050816;color:#fff;font-family:-apple-system,system-ui,sans-serif;text-align:center;padding:24px}h1{font-size:22px;margin:16px 0 8px}p{color:#c5d3df;font-size:15px;line-height:1.5;margin:0 0 20px}button{background:#7C5CFF;color:#050816;border:0;border-radius:12px;padding:12px 22px;font-weight:700;font-size:16px}</style></head>
-<body><main><img src="icon.png" alt="" width="96" height="96" style="border-radius:22px"><h1>You're offline</h1><p>VIBA needs an internet connection.<br>Check your connection and try again.</p><button onclick="location.href='https://www.viba.guru/?app=ios'">Try again</button></main></body></html>
+<body><main><img src="icon.png" alt="" width="96" height="96" style="border-radius:22px"><h1 id="t">Connecting to VIBA…</h1><p id="m">One moment.</p><button id="b" hidden onclick="connect()">Try again</button></main>
+<script>
+// www.viba.guru first; if it does not answer (domain or DNS outage), VIBA's backup address on the Hetzner server.
+var ADDRESSES=['https://www.viba.guru','https://2-29-174-220.sslip.io'];
+function answers(origin){return Promise.race([fetch(origin+'/',{cache:'no-store',mode:'no-cors'}).then(function(){return true;}),new Promise(function(res){setTimeout(function(){res(false);},8000);})]).catch(function(){return false;});}
+async function connect(){
+  document.getElementById('b').hidden=true;document.getElementById('t').textContent='Connecting to VIBA…';document.getElementById('m').textContent='One moment.';
+  for(var i=0;i<ADDRESSES.length;i++){if(await answers(ADDRESSES[i])){location.replace(ADDRESSES[i]+'/?app=ios');return;}}
+  document.getElementById('t').textContent="You're offline";document.getElementById('m').innerHTML='VIBA needs an internet connection.<br>Check your connection and try again.';document.getElementById('b').hidden=false;
+}
+connect();
+</script></body></html>
