@@ -3,10 +3,9 @@
   "appName": "VIBA",
   "webDir": "www",
   "server": {
-    "url": "https://www.viba.guru/?app=ios",
+    "url": "https://vibaguru.duckdns.org/?app=ios",
     "allowNavigation": [
-      "viba.guru",
-      "*.viba.guru",
+      "vibaguru.duckdns.org",
       "checkout.stripe.com",
       "*.stripe.com",
       "appleid.apple.com",

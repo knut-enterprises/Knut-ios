@@ -14,7 +14,7 @@ This repo is **public**, and GitHub does not bill Actions minutes for public rep
 So the "Knut iPhone app" workflow (`.github/workflows/ios-app.yml`) is free here. Run it by hand:
 Actions → Knut iPhone app → Run workflow → pick the app (`knut` or `viba`).
 
-- Builds can be started manually, and `auto-build.yml` also dispatches a build on pushes to `main` that change app files. Web-only changes do not require a new iOS build.
+- Builds can be started manually, and `auto-build.yml` can be run by hand too. Web-only changes do not require a new iOS build.
 - If `macos-latest` (Apple silicon) has no free machine and the job fails with "not acquired by Runner",
   run it again with the **runner** input set to `macos-15-intel`.
 - Do **not** build iPhone apps from the private `knut` or `viba` repos: Mac minutes there are billed at 10x.
@@ -26,4 +26,4 @@ but Apple only lets you create an Xcode Cloud product from Xcode on a Mac, so it
 Swappys and Virelle Studios are Expo apps: their GitHub jobs run on Linux and build on Expo's cloud Macs.
 
 ## Automatic builds
-Codemagic builds automatically on every push to `main` (see the top of this file). The GitHub `auto-build.yml` is a backup only.
+Codemagic builds automatically on every push to `main` (see the top of this file). The GitHub `auto-build.yml` is a backup and never starts by itself.

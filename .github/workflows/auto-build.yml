@@ -1,11 +1,11 @@
 # Starts an iPhone build by itself when the iPhone app files change.
-# Web changes to knut.com.au / viba.guru need no build: the apps load the live sites.
+# Web changes to knut.com.au / vibaguru.duckdns.org need no build: the apps load the live sites.
 # Public repo, so this and the Mac builds it starts cost nothing. See BUILDS.md.
 name: Auto iPhone build
+# Manual only: Codemagic builds every push, so a second automatic build here would
+# upload the same app twice.
 on:
-  push:
-    branches: [main]
-    paths: ["ios/**", "viba/**", "www/**", "capacitor.config.json", "package.json"]
+  workflow_dispatch:
 permissions:
   actions: write
   contents: read

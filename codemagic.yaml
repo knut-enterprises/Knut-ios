@@ -1,5 +1,5 @@
 # iPhone builds on Codemagic's Macs (free tier; ~10-15 min a build).
-# Web changes to knut.com.au / viba.guru need no build: the apps load the live sites.
+# Web changes to knut.com.au / vibaguru.duckdns.org need no build: the apps load the live sites.
 #
 # One-time setup in Codemagic (codemagic.io), done by the owner:
 #   1. Teams > Integrations > Developer Portal: add the App Store Connect API key

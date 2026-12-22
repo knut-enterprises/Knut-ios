@@ -34,7 +34,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
     }
 
     // Push notifications: hand the device token (or the failure) to the Capacitor plugin,
-    // which passes it to www.viba.guru so the server can send this phone notifications.
+    // which passes it to vibaguru.duckdns.org so the server can send this phone notifications.
     func application(_ application: UIApplication, didRegisterForRemoteNotificationsWithDeviceToken deviceToken: Data) {
         NotificationCenter.default.post(name: .capacitorDidRegisterForRemoteNotifications, object: deviceToken)
     }
