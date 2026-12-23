@@ -41,11 +41,12 @@ workflows:
           npx cap sync ios
       - name: Use the signing profiles
         script: xcode-project use-profiles --project "$APP_DIR/ios/App/App.xcodeproj"
-      - name: Build number above the latest on App Store Connect
+      - name: Build number (always higher than the last one)
         script: |
-          APP_ID=$(app-store-connect apps list --bundle-id-identifier "$BUNDLE_ID" --strict-match-identifier --json | jq -r '.[0].id')
-          LATEST=$(app-store-connect get-latest-build-number "$APP_ID" 2>/dev/null || echo 0)
-          cd "$APP_DIR/ios/App" && agvtool new-version -all $((LATEST + 1))
+          # Minutes since 21 Dec 2026. Asking App Store Connect for the latest number only
+          # looked at the highest version, so it handed out numbers another version had used.
+          NUMBER=$(( $(date +%s) / 60 - 29964000 ))
+          cd "$APP_DIR/ios/App" && agvtool new-version -all "$NUMBER"
       - name: Open the app on an iPhone simulator (a build that crashes at launch stops here)
         script: |
           set -e
@@ -120,11 +121,12 @@ workflows:
           npx cap sync ios
       - name: Use the signing profiles
         script: xcode-project use-profiles --project "$APP_DIR/ios/App/App.xcodeproj"
-      - name: Build number above the latest on App Store Connect
+      - name: Build number (always higher than the last one)
         script: |
-          APP_ID=$(app-store-connect apps list --bundle-id-identifier "$BUNDLE_ID" --strict-match-identifier --json | jq -r '.[0].id')
-          LATEST=$(app-store-connect get-latest-build-number "$APP_ID" 2>/dev/null || echo 0)
-          cd "$APP_DIR/ios/App" && agvtool new-version -all $((LATEST + 1))
+          # Minutes since 21 Dec 2026. Asking App Store Connect for the latest number only
+          # looked at the highest version, so it handed out numbers another version had used.
+          NUMBER=$(( $(date +%s) / 60 - 29964000 ))
+          cd "$APP_DIR/ios/App" && agvtool new-version -all "$NUMBER"
       - name: Open the app on an iPhone simulator (a build that crashes at launch stops here)
         script: |
           set -e
