@@ -46,6 +46,30 @@ workflows:
           APP_ID=$(app-store-connect apps list --bundle-id-identifier "$BUNDLE_ID" --strict-match-identifier --json | jq -r '.[0].id')
           LATEST=$(app-store-connect get-latest-build-number "$APP_ID" 2>/dev/null || echo 0)
           cd "$APP_DIR/ios/App" && agvtool new-version -all $((LATEST + 1))
+      - name: Open the app on an iPhone simulator (a build that crashes at launch stops here)
+        script: |
+          set -e
+          cd "$APP_DIR/ios/App"
+          xcodebuild -workspace App.xcworkspace -scheme App -configuration Release -sdk iphonesimulator \
+            -destination "generic/platform=iOS Simulator" -derivedDataPath /tmp/simbuild \
+            CODE_SIGNING_ALLOWED=NO build > /tmp/simbuild.log 2>&1 || { grep -E "error:" /tmp/simbuild.log | sort -u | head -40; tail -40 /tmp/simbuild.log; exit 1; }
+          # The newest iOS on this Mac: older ones don't enforce the newest launch rules.
+          SIM=$(xcrun simctl list devices available --json | jq -r '[.devices | to_entries[] | select(.key | test("iOS")) | {v: (.key | capture("iOS-(?<a>[0-9]+)-(?<b>[0-9]+)") | [(.a|tonumber),(.b|tonumber)]), d: [.value[] | select(.name | startswith("iPhone"))]} | select(.d | length > 0)] | sort_by(.v) | last | "\(.d[0].udid) iOS \(.v[0]).\(.v[1]) \(.d[0].name)"')
+          echo "Simulator: $SIM"
+          UDID=${SIM%% *}
+          xcrun simctl boot "$UDID" || true
+          xcrun simctl bootstatus "$UDID" -b
+          xcrun simctl install "$UDID" /tmp/simbuild/Build/Products/Release-iphonesimulator/App.app
+          xcrun simctl launch "$UDID" "$BUNDLE_ID"
+          sleep 25
+          xcrun simctl io "$UDID" screenshot /tmp/launch.png || true
+          if xcrun simctl spawn "$UDID" launchctl list | grep -q "$BUNDLE_ID"; then
+            echo "The app is still open after 25 seconds."
+          else
+            echo "THE APP CLOSED AFTER LAUNCH. Not uploading."
+            find ~/Library/Logs/DiagnosticReports -name "App*" -mmin -5 -exec head -60 {} \; || true
+            exit 1
+          fi
       - name: Build the IPA
         script: |
           xcode-project build-ipa --workspace "$APP_DIR/ios/App/App.xcworkspace" --scheme App || {
@@ -57,6 +81,7 @@ workflows:
     artifacts:
       - build/ios/ipa/*.ipa
       - /tmp/xcodebuild_logs/*.log
+      - /tmp/launch.png
     publishing:
       app_store_connect:
         auth: integration
