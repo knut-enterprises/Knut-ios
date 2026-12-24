@@ -102,8 +102,20 @@ class VibaStorePlugin: CAPPlugin, CAPBridgedPlugin {
         }
         Task { @MainActor in
             do {
-                guard let product = try await Product.products(for: [id]).first else { call.reject("product_unavailable"); return }
-                switch try await product.purchase(options: [.appAccountToken(token)]) {
+                guard let product = try await Product.products(for: [id]).first else {
+                    self.explain("the plan isn't available right now")
+                    call.reject("product_unavailable")
+                    return
+                }
+                let options: Set<Product.PurchaseOption> = [.appAccountToken(token)]
+                let outcome: Product.PurchaseResult
+                // Apple's payment sheet needs to know which window to appear in.
+                if #available(iOS 17.0, *), let scene = self.bridge?.viewController?.view.window?.windowScene {
+                    outcome = try await product.purchase(confirmIn: scene, options: options)
+                } else {
+                    outcome = try await product.purchase(options: options)
+                }
+                switch outcome {
                 case .success(let result):
                     call.resolve(["state": "purchased", "id": String(result.unsafePayloadValue.id), "signed": result.jwsRepresentation])
                 case .pending:
@@ -113,8 +125,26 @@ class VibaStorePlugin: CAPPlugin, CAPBridgedPlugin {
                 @unknown default:
                     call.resolve(["state": "cancelled"])
                 }
-            } catch { call.reject("purchase_failed") }
+            } catch {
+                self.explain(VibaStorePlugin.reason(error))
+                call.reject("purchase_failed")
+            }
         }
+    }
+
+    /// Says plainly why Apple didn't open its payment sheet, instead of leaving people to guess.
+    @MainActor private func explain(_ reason: String) {
+        guard let top = bridge?.viewController, top.presentedViewController == nil else { return }
+        let alert = UIAlertController(title: "Apple couldn't start the purchase", message: "You haven't been charged. Reason: \(reason).", preferredStyle: .alert)
+        alert.addAction(UIAlertAction(title: "OK", style: .default))
+        top.present(alert, animated: true)
+    }
+
+    private static func reason(_ error: Error) -> String {
+        let detail = error as NSError
+        var text = "\(error.localizedDescription) (\(String(describing: error)), \(detail.domain) \(detail.code))"
+        if let cause = detail.userInfo[NSUnderlyingErrorKey] as? NSError { text += " \(cause.domain) \(cause.code)" }
+        return String(text.prefix(400))
     }
 
     /// Called once VIBA has saved the purchase. Until then Apple keeps offering it, so nothing paid for is lost.
