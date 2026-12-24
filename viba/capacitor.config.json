@@ -6,9 +6,7 @@
     "url": "https://vibaguru.duckdns.org/?app=ios",
     "allowNavigation": [
       "vibaguru.duckdns.org",
-      "checkout.stripe.com",
-      "*.stripe.com",
-      "appleid.apple.com",
+      "*.apple.com",
       "2-29-174-220.sslip.io"
     ],
     "errorPath": "offline.html"
