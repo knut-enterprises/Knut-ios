@@ -18,7 +18,7 @@
     "phone": "+61 447 794 136",
     "email": "vibamanager@gmail.com",
     "demoAccountRequired": true,
-    "notes": "V.I.B.A is a multi-agent AI workspace. Changes since the last review: (1) Member and Pro can now be bought in the app with In-App Purchase: open the menu and tap Billing. Restore purchases and Change or cancel my plan are on the same page. (2) Signing in and creating an account now happen entirely inside the app: the confirmation email carries a 6-digit code that is typed into the app, and no step opens the browser. (3) A demo account with full access and sample projects is in the sign-in information above. Account deletion is in Settings > Account."
+    "notes": "V.I.B.A is a multi-agent AI workspace. Changes since the last review: (1) Member and Pro can now be bought in the app with In-App Purchase: open the menu and tap Billing. Restore purchases and Change or cancel my plan are on the same page. (2) Signing in and creating an account now happen entirely inside the app: the confirmation email carries a 6-digit code that is typed into the app, and no step opens the browser. (3) A demo account with full access and sample projects is in the sign-in information above. Account deletion is in Menu > My account > Delete account."
   },
   "ageRating": {
     "userGeneratedContent": true
